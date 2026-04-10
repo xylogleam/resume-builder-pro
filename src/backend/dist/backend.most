@@ -1,0 +1,64 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PersonalDetails__394380099 =
+  {
+    cnic : Text;
+    dob : Text;
+    email : Text;
+    fatherName : Text;
+    name : Text;
+    nationality : Text;
+    phone : Text;
+    religion : Text
+  };
+type Project__710602627 =
+  {description : Text; link : Text; name : Text; technologies : Text};
+type Qualification__1009916973 =
+  {degree : Text; grade : Text; institution : Text; year : Text};
+type ResumeData__755659457 =
+  {
+    personalDetails : PersonalDetails__394380099;
+    profilePictureUrl : Text;
+    projects : [Project__710602627];
+    qualifications : [Qualification__1009916973];
+    sectionOrder : [Text];
+    skills : [Skill__959742763];
+    workExperience : [WorkExperience__883027200]
+  };
+type ResumeId__450474765 = Text;
+type ResumeId__489902915 = ResumeId__450474765;
+type Resume__444704314 =
+  {
+    createdAt : Timestamp__1039025101;
+    data : ResumeData__755659457;
+    id : ResumeId__489902915;
+    lastModified : Timestamp__1039025101;
+    template : Text;
+    title : Text
+  };
+type Skill__959742763 = {level : Text; name : Text};
+type Timestamp__1039025101 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type WorkExperience__883027200 =
+  {
+    company : Text;
+    description : Text;
+    endDate : Text;
+    startDate : Text;
+    title : Text
+  };
+actor {
+  stable resumeStore :
+    {
+      var root : Node__46230540<ResumeId__489902915, Resume__444704314>;
+      var size : Nat__490723111
+    }
+};

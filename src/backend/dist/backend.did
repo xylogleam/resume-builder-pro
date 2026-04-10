@@ -1,0 +1,79 @@
+type WorkExperience = 
+ record {
+   company: text;
+   description: text;
+   endDate: text;
+   startDate: text;
+   title: text;
+ };
+type Timestamp = int;
+type Skill = 
+ record {
+   level: text;
+   name: text;
+ };
+type SaveResumeRequest = 
+ record {
+   data: ResumeData;
+   id: ResumeId;
+   template: text;
+   title: text;
+ };
+type ResumeSummary = 
+ record {
+   id: ResumeId;
+   lastModified: Timestamp;
+   template: text;
+   title: text;
+ };
+type ResumeId = text;
+type ResumeData = 
+ record {
+   personalDetails: PersonalDetails;
+   profilePictureUrl: text;
+   projects: vec Project;
+   qualifications: vec Qualification;
+   sectionOrder: vec text;
+   skills: vec Skill;
+   workExperience: vec WorkExperience;
+ };
+type Resume = 
+ record {
+   createdAt: Timestamp;
+   data: ResumeData;
+   id: ResumeId;
+   lastModified: Timestamp;
+   template: text;
+   title: text;
+ };
+type Qualification = 
+ record {
+   degree: text;
+   grade: text;
+   institution: text;
+   year: text;
+ };
+type Project = 
+ record {
+   description: text;
+   link: text;
+   name: text;
+   technologies: text;
+ };
+type PersonalDetails = 
+ record {
+   cnic: text;
+   dob: text;
+   email: text;
+   fatherName: text;
+   name: text;
+   nationality: text;
+   phone: text;
+   religion: text;
+ };
+service : {
+  deleteResume: (id: ResumeId) -> (bool);
+  getResume: (id: ResumeId) -> (opt Resume) query;
+  listResumes: () -> (vec ResumeSummary) query;
+  saveResume: (req: SaveResumeRequest) -> ();
+}
