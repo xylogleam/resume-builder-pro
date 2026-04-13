@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link, useRouter } from "@tanstack/react-router";
 import { FileText, Menu, Moon, Sun } from "lucide-react";
 import { useState } from "react";
+import { DownloadButton } from "./DownloadPanel";
 import MobileMenu from "./MobileMenu";
 
 interface HeaderProps {
@@ -60,6 +61,10 @@ export default function Header({ isDark, onToggleTheme }: HeaderProps) {
                 {link.label}
               </Link>
             ))}
+            {/* Download CV — always visible in navbar after Templates */}
+            <div className="ml-1">
+              <DownloadButton size="default" />
+            </div>
           </nav>
 
           {/* Actions */}

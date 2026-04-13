@@ -48,7 +48,7 @@ export default function BlueWaveSignature({ data, isPrint = false }: Props) {
     fontSize: "8px",
     fontWeight: 700,
     textTransform: "uppercase",
-    letterSpacing: "1.5px",
+    letterSpacing: 0,
     borderLeft: `3px solid ${blue2}`,
     paddingLeft: "7px",
     marginBottom: "8px",
@@ -83,7 +83,7 @@ export default function BlueWaveSignature({ data, isPrint = false }: Props) {
                 color: "#fff",
                 fontSize: "24px",
                 fontWeight: 800,
-                letterSpacing: "-0.5px",
+                letterSpacing: 0,
                 margin: 0,
                 lineHeight: 1.1,
                 textShadow: "0 2px 8px rgba(0,0,0,0.2)",
@@ -99,7 +99,7 @@ export default function BlueWaveSignature({ data, isPrint = false }: Props) {
                   fontSize: "10px",
                   fontWeight: 500,
                   marginTop: "4px",
-                  letterSpacing: "0.5px",
+                  letterSpacing: 0,
                   ...wrapStyle,
                 }}
               >

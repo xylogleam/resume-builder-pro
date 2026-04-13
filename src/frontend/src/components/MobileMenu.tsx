@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { DownloadButton } from "./DownloadPanel";
 
 interface MobileMenuProps {
   open: boolean;
@@ -84,6 +85,18 @@ export default function MobileMenu({
                   </Link>
                 </motion.div>
               ))}
+              {/* Download CV button — after all nav links */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: navLinks.length * 0.05 }}
+                className="mt-1"
+              >
+                <DownloadButton
+                  className="w-full justify-center"
+                  size="default"
+                />
+              </motion.div>
             </nav>
 
             {/* Footer actions */}

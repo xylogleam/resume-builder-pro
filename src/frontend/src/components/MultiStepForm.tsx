@@ -43,7 +43,7 @@ export default function MultiStepForm({
       <div className="border-b border-border bg-card sticky top-16 z-30 shadow-xs">
         <div className="container mx-auto px-3 sm:px-4 py-3">
           {/* Step pills — scrollable on mobile */}
-          <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto scrollbar-hide pb-1 -mx-1 px-1">
+          <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide pb-1 -mx-1 px-1">
             {steps.map((step, i) => (
               <button
                 type="button"
@@ -52,7 +52,7 @@ export default function MultiStepForm({
                 data-ocid={`step-pill-${i}`}
                 aria-current={i === currentStep ? "step" : undefined}
                 className={[
-                  "flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-smooth shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-h-[32px]",
+                  "flex items-center gap-1 px-2 py-1.5 rounded-full text-[10px] font-medium whitespace-nowrap transition-smooth shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring min-h-[30px]",
                   i === currentStep
                     ? "bg-primary text-primary-foreground shadow-xs"
                     : i < currentStep
@@ -61,13 +61,15 @@ export default function MultiStepForm({
                 ].join(" ")}
               >
                 {i < currentStep ? (
-                  <Check className="w-3 h-3 shrink-0" />
+                  <Check className="w-2.5 h-2.5 shrink-0" />
                 ) : (
-                  <span className="w-3.5 h-3.5 rounded-full bg-current/20 flex items-center justify-center text-[9px] font-bold shrink-0">
+                  <span className="w-3 h-3 rounded-full bg-current/20 flex items-center justify-center text-[8px] font-bold shrink-0">
                     {i + 1}
                   </span>
                 )}
-                <span className="hidden sm:inline">{step.label}</span>
+                <span className="hidden sm:inline text-[11px]">
+                  {step.shortLabel ?? step.label}
+                </span>
                 <span className="sm:hidden">
                   {step.shortLabel ?? step.label}
                 </span>
@@ -162,7 +164,7 @@ export default function MultiStepForm({
               className="gap-1 transition-smooth"
               data-ocid="step-finish-btn"
             >
-              Preview & Download <ChevronRight className="w-4 h-4" />
+              Save & Finish <Check className="w-4 h-4" />
             </Button>
           ) : (
             <Button

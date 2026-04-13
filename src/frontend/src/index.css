@@ -1,3 +1,6 @@
+/* Google Fonts: Poppins + Roboto for clean CV typography */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -105,7 +108,12 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-foreground antialiased;
+    font-family: "Poppins", "Roboto", "General Sans", system-ui, -apple-system,
+      sans-serif;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: 1.5;
   }
 }
 
@@ -227,6 +235,9 @@
     transform: none !important;
     -webkit-transform: none !important;
     box-sizing: border-box !important;
+    /* ── KEY FIX: eliminate letter/word spacing that causes "S Q L" gaps ── */
+    letter-spacing: 0 !important;
+    word-spacing: normal !important;
   }
 
   /* Page setup: A4, no margins */
@@ -241,10 +252,10 @@
     line-height: 1.5 !important;
   }
 
-  /* Hide everything on the page including root app */
+  /* Hide everything on the page including root app
+     NOTE: Use display:none only — visibility:hidden causes blank pages on mobile Safari */
   body > * {
     display: none !important;
-    visibility: hidden !important;
   }
 
   /* Show only the portal wrapper with the fresh React-rendered template */
@@ -260,13 +271,15 @@
     margin: 0 !important;
     padding: 0 !important;
     transform: none !important;
+    -webkit-transform: none !important;
     box-shadow: none !important;
     border: none !important;
     border-radius: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     background: #ffffff !important;
-    z-index: auto !important;
+    z-index: 9999 !important;
     pointer-events: auto !important;
+    page-break-before: avoid !important;
   }
 
   /* Ensure all children of the print wrapper are fully visible */
